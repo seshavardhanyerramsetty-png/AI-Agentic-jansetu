@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint - JanSetu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="submit">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-portal">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-shield-check me-2"></i>JanSetu</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" data-page="home" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="submit" href="submit.html">Submit</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="history" href="history.html">History</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="admin" href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <h2><i class="bi bi-pencil-square me-2 text-primary"></i>File a Complaint</h2>
+        <p class="text-muted mb-0 mt-1">Describe your civic issue. AI will analyze and route it automatically.</p>
+    </div>
+</div>
+
+<main class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card-portal" id="formCard">
+                <div class="card-body p-4">
+                    <form id="complaintForm" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person me-2"></i>Your Information</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Full Name *</label>
+                                    <input type="text" class="form-control" name="citizen_name" placeholder="Enter your name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email *</label>
+                                    <input type="email" class="form-control" name="citizen_email" placeholder="you@email.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Phone Number</label>
+                                    <input type="tel" class="form-control" name="citizen_phone" placeholder="10-digit mobile">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Location</label>
+                                    <input type="text" class="form-control" name="location" placeholder="Area, street, landmark">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-primary mb-3"><i class="bi bi-chat-left-text me-2"></i>Complaint Details</h6>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Title *</label>
+                                <input type="text" class="form-control" name="title" placeholder="Brief title of your complaint" required maxlength="200">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Description * <small class="text-muted fw-normal">(be specific)</small></label>
+                                <textarea class="form-control" name="description" rows="5"
+                                    placeholder="Describe the issue in detail — what happened, when, how it affects you and others…"
+                                    required minlength="10" id="descField"></textarea>
+                                <div class="form-text text-end"><span id="charCount">0</span> characters</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Attachment <small class="text-muted fw-normal">(optional)</small></label>
+                                <input type="file" class="form-control" name="attachment" accept=".jpg,.jpeg,.png,.pdf,.txt">
+                                <div class="form-text">JPG, PNG, PDF, TXT — max 5 MB</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
+                            <i class="bi bi-send me-2"></i>Submit Complaint
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- AI Processing -->
+            <div class="card-portal d-none" id="loadingCard">
+                <div class="card-body p-4 text-center">
+                    <div class="spinner-border text-primary mb-3" style="width:3rem;height:3rem"></div>
+                    <h5 class="fw-bold">AI is Processing Your Complaint</h5>
+                    <p class="text-muted">This may take 30–60 seconds with local Ollama</p>
+                    <div class="ai-steps text-start mt-4 mx-auto" style="max-width:320px" id="aiSteps">
+                        <div class="step active" data-step="1"><div class="step-icon"><i class="bi bi-tags"></i></div>Classifying category…</div>
+                        <div class="step" data-step="2"><div class="step-icon"><i class="bi bi-file-text"></i></div>Generating summary…</div>
+                        <div class="step" data-step="3"><div class="step-icon"><i class="bi bi-exclamation-triangle"></i></div>Assessing priority…</div>
+                        <div class="step" data-step="4"><div class="step-icon"><i class="bi bi-building"></i></div>Routing to department…</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success -->
+            <div class="d-none" id="successCard">
+                <div class="ticket-card mb-4">
+                    <p class="mb-1 opacity-75">Your Complaint ID</p>
+                    <div class="ticket-id" id="complaintId">#—</div>
+                    <p class="small mt-2 opacity-75">Save this ID to track your complaint</p>
+                </div>
+
+                <div class="ai-panel mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="ai-icon"><i class="bi bi-robot"></i></div>
+                        <div><h6 class="fw-bold mb-0">AI Analysis Complete</h6><small class="text-muted">Automatically generated</small></div>
+                    </div>
+                    <div id="aiResult"></div>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a id="detailsLink" href="#" class="btn btn-primary"><i class="bi bi-eye me-1"></i>View Details</a>
+                    <a id="analysisLink" href="#" class="btn btn-outline-primary"><i class="bi bi-robot me-1"></i>AI Analysis</a>
+                    <button class="btn btn-outline-secondary" onclick="resetForm()"><i class="bi bi-plus me-1"></i>File Another</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer-portal">
+    <div class="container text-center">
+        <p class="small mb-0">JanSetu — Public Grievance Portal &copy; 2026</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/submit.js"></script>
+</body>
+</html>

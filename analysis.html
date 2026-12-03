@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis - JanSetu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="history">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-portal">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-shield-check me-2"></i>JanSetu</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" data-page="home" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="submit" href="submit.html">Submit</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="history" href="history.html">History</a></li>
+                <li class="nav-item"><a class="nav-link" data-page="admin" href="admin.html">Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- AI-themed hero -->
+<div class="analysis-hero d-none" id="analysisHero">
+    <div class="container">
+        <a href="history.html" class="details-back"><i class="bi bi-arrow-left"></i> Back to History</a>
+        <div class="analysis-hero-inner">
+            <div class="analysis-hero-icon">
+                <i class="bi bi-robot"></i>
+            </div>
+            <div class="analysis-hero-text">
+                <p class="analysis-hero-label">AI Analysis Report</p>
+                <h1 class="analysis-hero-title">Complaint <span id="heroComplaintId"></span></h1>
+                <p class="analysis-hero-subtitle" id="heroTitle"></p>
+                <div class="analysis-hero-meta">
+                    <span><i class="bi bi-cpu"></i> Powered by Ollama</span>
+                    <span><i class="bi bi-calendar3"></i><span id="heroDate"></span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="container py-4 pb-5">
+    <div id="errorMsg" class="alert alert-danger d-none"></div>
+
+    <div id="loadingSkeleton">
+        <div class="placeholder-glow">
+            <div class="placeholder col-12 mb-3" style="height:100px;border-radius:12px"></div>
+            <div class="row g-3 mb-4">
+                <div class="col-3"><div class="placeholder w-100" style="height:90px;border-radius:12px"></div></div>
+                <div class="col-3"><div class="placeholder w-100" style="height:90px;border-radius:12px"></div></div>
+                <div class="col-3"><div class="placeholder w-100" style="height:90px;border-radius:12px"></div></div>
+                <div class="col-3"><div class="placeholder w-100" style="height:90px;border-radius:12px"></div></div>
+            </div>
+            <div class="placeholder col-12" style="height:200px;border-radius:12px"></div>
+        </div>
+    </div>
+
+    <div id="analysisContent" class="d-none">
+        <!-- Classification cards -->
+        <div class="row g-3 mb-4" id="classificationGrid"></div>
+
+        <!-- AI Pipeline -->
+        <div class="card-portal mb-4">
+            <div class="card-body px-4 py-4">
+                <h6 class="section-label mb-4"><i class="bi bi-diagram-3 me-2"></i>AI Processing Pipeline</h6>
+                <div class="ai-pipeline" id="aiPipeline"></div>
+            </div>
+        </div>
+
+        <!-- Agent Activity Logs -->
+        <div class="card-portal mb-4" id="agentLogsCard">
+            <div class="card-body px-4 py-4">
+                <h6 class="section-label mb-3"><i class="bi bi-cpu me-2"></i>Agent Activity Log</h6>
+                <div id="agentLogs"></div>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch mb-4">
+            <!-- Summary -->
+            <div class="col-lg-6 d-flex">
+                <div class="card-portal flex-fill">
+                    <div class="card-header d-flex align-items-center gap-2">
+                        <i class="bi bi-card-text"></i> Complaint Summary
+                    </div>
+                    <div class="card-body p-4 d-flex align-items-start">
+                        <p class="analysis-summary mb-0" id="summary"></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Resolution -->
+            <div class="col-lg-6 d-flex" id="resolutionCol">
+                <div class="card-portal flex-fill">
+                    <div class="card-header d-flex align-items-center gap-2">
+                        <i class="bi bi-lightbulb"></i> Suggested Resolution
+                    </div>
+                    <div class="card-body p-4">
+                        <ol class="resolution-list mb-0" id="resolution"></ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Reasoning -->
+        <div class="analysis-reasoning mb-4">
+            <div class="analysis-reasoning-header">
+                <div class="analysis-reasoning-icon"><i class="bi bi-chat-quote"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-0">AI Reasoning</h6>
+                    <small class="text-muted">Why the AI chose this classification and priority</small>
+                </div>
+            </div>
+            <p class="analysis-reasoning-text mb-0" id="aiAnalysis"></p>
+        </div>
+
+        <!-- Original complaint -->
+        <div class="card-portal mb-4">
+            <div class="card-header d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-text"></i> Original Complaint
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="original-complaint-icon flex-shrink-0">
+                        <i class="bi bi-megaphone"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-2" id="title"></h6>
+                        <p class="text-muted mb-0" id="description" style="line-height:1.75"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="analysis-actions">
+            <a id="detailsBtn" href="#" class="btn btn-primary">
+                <i class="bi bi-eye me-2"></i>View Full Details
+            </a>
+            <a href="history.html" class="btn btn-outline-secondary">
+                <i class="bi bi-clock-history me-2"></i>All Complaints
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer class="footer-portal">
+    <div class="container text-center"><p class="small mb-0">JanSetu &copy; 2026</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/analysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Web framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+
+# Database
+sqlalchemy>=2.0.36
+
+# Validation (pydantic>=2.11 required for Python 3.14 wheels)
+pydantic>=2.11
+email-validator>=2.2.0
+
+# AI — Ollama via LangChain
+langchain-ollama>=0.2.2
